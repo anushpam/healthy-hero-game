@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthy Hero – Good Food, Good Habits!</title>
+<style>
+:root{--green:#176b48;--mint:#e5f5eb;--ink:#183329;--gold:#ffe58a}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#eaf8ef,#fff7df);color:var(--ink)}
+.app{max-width:760px;margin:0 auto;background:#fff;border-radius:24px;padding:18px;box-shadow:0 10px 35px #17452a20}
+.hero{background:linear-gradient(135deg,#176b48,#269b66);color:white;text-align:center;border-radius:19px;padding:20px 12px}
+.hero h1{margin:0;font-size:clamp(27px,5vw,40px)}.hero h2{color:var(--gold);margin:7px 0;font-size:20px}
+.hero p{margin:8px 0 0;font-size:13px;letter-spacing:1px}
+.foodline{font-size:29px;margin-top:10px}
+.meta{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:18px 2px 10px;font-size:13px;font-weight:bold}
+.pill{background:#e3f4e9;color:#176b48;padding:7px 11px;border-radius:99px}
+.progress{display:flex;gap:5px;margin-bottom:16px}.bar{height:7px;flex:1;background:#e7ece8;border-radius:99px}.bar.done{background:#269b66}
+.prompt{background:#f1f6f2;border-radius:18px;padding:20px;text-align:center}
+.bigpic{font-size:48px}.prompt h3{font-size:23px;margin:10px 0}
+.prompt p{color:#63756b;margin:0;font-size:14px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.answer{border:2px solid #e2e9e4;border-radius:17px;background:white;padding:17px 8px;min-height:125px;font-size:17px;font-weight:bold;color:#183329;cursor:pointer;transition:.15s}
+.answer .emoji{display:block;font-size:43px;margin-bottom:8px}.answer:hover{border-color:#269b66;transform:translateY(-2px)}
+.answer:disabled{cursor:default;transform:none;opacity:1}.answer.correct{background:#e0f4e5;border-color:#23944c}.answer.wrong{background:#fff0ed;border-color:#d35b50}
+.feedback{padding:14px;border-radius:14px;margin:12px 0;font-weight:bold;line-height:1.45}.feedback.good{background:#e0f4e5}.feedback.try{background:#fff0de}
+button.primary{width:100%;border:0;border-radius:14px;background:#176b48;color:white;padding:15px;font-size:17px;font-weight:bold;cursor:pointer}
+button.primary:hover{background:#105638}button.secondary{border:1px solid #cbd8ce;border-radius:12px;background:white;padding:10px 14px;font-weight:bold;cursor:pointer}
+.scoreline{display:flex;justify-content:space-between;color:#66766d;font-size:13px;margin-top:15px}
+.result{text-align:center;background:#e1f5e7;padding:25px;border-radius:18px}.result h2{color:#176b48;font-size:30px}.score{font-size:48px;font-weight:bold;color:#176b48}
+.rules{line-height:1.9;padding-left:22px}
+.footer{text-align:center;color:#718077;font-size:12px;margin:14px 0 2px}
+@media(max-width:430px){body{padding:8px}.app{padding:12px}.answers{gap:8px}.answer{min-height:112px;font-size:15px}.prompt h3{font-size:20px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="hero">
+    <h1>🥦 HEALTHY HERO 🍎</h1>
+    <h2>GOOD FOOD, GOOD HABITS!</h2>
+    <p>EAT WELL • STAY CLEAN • BE HAPPY</p>
+    <div class="foodline">🍉 🥕 🥛 🪥 🏃</div>
+  </header>
+  <section id="game">
+    <div class="meta"><span id="category" class="pill">FOOD DETECTIVE</span><span id="counter">Question 1 of 8</span></div>
+    <div class="progress" id="progress"></div>
+    <div class="prompt"><div class="bigpic" id="picture">🍽️</div><h3 id="question">Which is a healthy food?</h3><p>Look at the pictures and tap your answer!</p></div>
+    <div class="answers" id="answers"></div>
+    <div id="feedback" aria-live="polite"></div>
+    <button class="primary" id="next" hidden>Next question →</button>
+    <div class="scoreline"><span>⭐ Correct answers: <b id="score">0</b></span><span>Keep learning!</span></div>
+  </section>
+  <section id="result" hidden>
+    <div class="result">
+      <div style="font-size:55px">🏆</div><h2>HEALTHY HERO!</h2>
+      <div class="score" id="finalscore">0 / 8</div>
+      <h3 id="praise">Great job!</h3>
+      <p>You have completed the Healthy Hero challenge!</p>
+      <div style="font-size:30px">🍎🥦💧🪥🏃</div>
+    </div>
+    <h3>Remember our healthy rules!</h3>
+    <ul class="rules">
+      <li>🍎 Eat fruits and vegetables.</li><li>💧 Drink plenty of water.</li>
+      <li>🪥 Brush your teeth twice a day.</li><li>🧼 Wash your hands.</li>
+      <li>🏃 Play and exercise.</li><li>🗑️ Keep your surroundings clean.</li>
+    </ul>
+    <button class="primary" id="restart">🔄 Play Again</button>
+  </section>
+  <div class="footer">Made for young Healthy Heroes 🌟</div>
+</main>
+<script>
+const questions=[
+ {category:"FOOD DETECTIVE",q:"Which is a healthy food?",pic:"🍽️",a:[["🍎","Apple",true],["🍟","French fries",false]],why:"Apples give us vitamins and fibre!"},
+ {category:"FOOD DETECTIVE",q:"Which food is junk food?",pic:"🍔",a:[["🥕","Carrot",false],["🍔","Burger",true]],why:"Fast-food burgers can be high in salt and fat. Eat them only occasionally."},
+ {category:"FOOD DETECTIVE",q:"What should we drink every day?",pic:"🥤",a:[["💧","Water",true],["🥤","Soft drink",false]],why:"Water keeps our body hydrated!"},
+ {category:"FOOD DETECTIVE",q:"Which is a healthy snack?",pic:"🥣",a:[["🍬","Candy",false],["🍌","Banana",true]],why:"Bananas give us energy, vitamins and fibre!"},
+ {category:"GOOD HABIT OR BAD HABIT",q:"What should we do before eating?",pic:"🧼",a:[["🧼","Wash our hands",true],["🖐️","Eat with dirty hands",false]],why:"Washing hands helps remove germs!"},
+ {category:"GOOD HABIT OR BAD HABIT",q:"What should we do every morning?",pic:"🪥",a:[["🪥","Brush our teeth",true],["😴","Skip brushing",false]],why:"Brushing twice a day helps keep our teeth clean!"},
+ {category:"GOOD HABIT OR BAD HABIT",q:"Which is a good habit?",pic:"🏃",a:[["📺","Watch TV all day",false],["🏃","Play and exercise",true]],why:"Playing and exercising help keep our body strong!"},
+ {category:"GOOD HABIT OR BAD HABIT",q:"Where should we put our rubbish?",pic:"🗑️",a:[["🌳","On the ground",false],["🗑️","In the dustbin",true]],why:"Using a dustbin keeps our surroundings clean!"}
+];
+let index=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+function render(){
+ const q=questions[index];answered=false;
+ $("category").textContent=q.category;$("counter").textContent=`Question ${index+1} of ${questions.length}`;
+ $("picture").textContent=q.pic;$("question").textContent=q.q;$("score").textContent=score;
+ $("progress").innerHTML=questions.map((_,i)=>`<span class="bar ${i<=index?"done":""}"></span>`).join("");
+ $("feedback").innerHTML="";$("next").hidden=true;
+ $("answers").innerHTML="";
+ q.a.forEach(([emoji,label,ok])=>{
+   const b=document.createElement("button");b.className="answer";b.innerHTML=`<span class="emoji">${emoji}</span>${label}`;
+   b.addEventListener("click",()=>choose(b,ok,q.why));$("answers").appendChild(b);
+ });
+}
+function choose(button,ok,why){
+ if(answered)return;answered=true;if(ok)score++;
+ [...$("answers").children].forEach(b=>b.disabled=true);
+ button.classList.add(ok?"correct":"wrong");
+ $("score").textContent=score;
+ $("feedback").className="feedback "+(ok?"good":"try");
+ $("feedback").textContent=(ok?"🌟 Well done! ":"😊 Good try! ")+why;
+ $("next").textContent=index===questions.length-1?"See my result 🏆":"Next question →";
+ $("next").hidden=false;
+}
+$("next").addEventListener("click",()=>{
+ if(index<questions.length-1){index++;render();}
+ else{ $("game").hidden=true;$("result").hidden=false;$("finalscore").textContent=`${score} / ${questions.length}`;$("praise").textContent=score>=7?"Amazing Superhero! 🌟":score>=5?"Great job! 👏":"Good effort! Keep learning! 💚";}
+});
+function restart(){index=0;score=0;$("result").hidden=true;$("game").hidden=false;render();}
+$("restart").addEventListener("click",restart);
+render();
+</script>
+</body>
+</html>
